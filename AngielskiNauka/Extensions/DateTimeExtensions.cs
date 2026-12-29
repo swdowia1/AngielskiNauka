@@ -1,9 +1,11 @@
-﻿using System.Runtime.InteropServices;
+﻿using System.Globalization;
+using System.Runtime.InteropServices;
 
 namespace AngielskiNauka.Extensions
 {
     public static class DateTimeExtensions
     {
+        private static readonly CultureInfo PlCulture = CultureInfo.GetCultureInfo("pl-PL");
         /// <summary>
         /// Czas w strefie Warszawa
         /// </summary>
@@ -20,7 +22,22 @@ namespace AngielskiNauka.Extensions
                 DateTime.SpecifyKind(utcDate, DateTimeKind.Utc),
                 timeZone);
         }
-
+      
+        /// <summary>
+        /// Konwertuje datę z UTC na czas warszawski i formatuje w polskiej kulturze
+        /// </summary>
+        public static string ToWarsawPlString(
+            this DateTime utcDate,
+            string format = "yyyyMMdd")
+        {
+            return utcDate
+                .ToWarsawTime()
+                .ToString(format, PlCulture);
+        }
+        public static string ToWarsawPlStringNameDay(this DateTime utcDate)
+        {
+            return utcDate.ToWarsawPlString("yyyyMMdd dddd");
+        }
         public static string ToWarsawString(
             this DateTime utcDate,
             string format = "yyyy-MM-dd HH:mm")
