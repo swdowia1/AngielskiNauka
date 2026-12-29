@@ -1,3 +1,4 @@
+using AngielskiNauka.Extensions;
 using AngielskiNauka.ModelApi;
 using AngielskiNauka.Models;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -45,7 +46,8 @@ DataAkt = n.DataAkt,
                 .GroupBy(n => n.DataAkt.Date)
                 .Select(g => new Podsumowanie()
                 {
-                    nazwa = g.Key.ToString("yyyyMMdd", new System.Globalization.CultureInfo("pl-PL")),
+                    // nazwa = g.Key.ToString("yyyyMMdd", new System.Globalization.CultureInfo("pl-PL")),
+                    nazwa = g.Key.ToWarsawPlStringNameDay(),
                     ilosc = g.Count()
                 }).Where(d=>d.nazwa!="20000101").OrderByDescending(n => n.nazwa)
                 .ToList();

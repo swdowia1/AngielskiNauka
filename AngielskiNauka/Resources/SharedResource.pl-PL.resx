@@ -129,6 +129,9 @@
   <data name="ang" xml:space="preserve">
     <value>Angielski</value>
   </data>
+  <data name="dataTest" xml:space="preserve">
+    <value>Data Test</value>
+  </data>
   <data name="fiszka" xml:space="preserve">
     <value>Fiszka</value>
   </data>
