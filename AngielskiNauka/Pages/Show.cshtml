@@ -1,4 +1,5 @@
 ﻿@page "{id:int?}"
+@using AngielskiNauka.Extensions
 @model AngielskiNauka.Pages.ShowModel
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 @inject LocService ls
@@ -51,6 +52,7 @@
             <th>@ls.Get("ang")</th>
             <th>@ls.Get("pol")</th>
             <th>Stan</th>
+            <th>@ls.Get("dataTest1")</th>
             <th>Kiedy test</th>
 
 
@@ -76,9 +78,10 @@
                 <td>@item.Pol</td>
 
                 <td>@item.Stan</td>
+                <td>@item.Data.ToWarsawString()</td>
                 @if (item.DataAkt.Year > 2000)
                 {
-                    var sformatowanaData = item.DataAkt.ToString("dddd d MMMM", new System.Globalization.CultureInfo("pl-PL"));
+                    var sformatowanaData = item.DataAkt.ToWarsawRelativeString();
                     <td class="nowrap">@sformatowanaData</td>
                 }
 
